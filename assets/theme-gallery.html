@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Design 美化 Skill · 令牌与主题画廊</title>
+<style>
+/**
+ * Material Design 3 美化令牌与基础组件样式（由 scripts/build_assets.mjs 自动生成，请勿手改 hex）
+ * 用法：
+ *   1. 默认主题 m3-purple（M3 基线紫）直接作用于 :root；暗色跟随系统（除非 <html class="md-light">）。
+ *   2. 切换主题：在容器或 <html> 上加 class="md-theme-google-blue"（或 tundra-green / terracotta / rose-vibrant / ink-neutral）。
+ *   3. 强制深色：给同一容器再加 class="md-dark"；强制浅色加 class="md-light"（默认主题下生效）。
+ */
+:root {
+  /* 字体栈（无外网依赖，优先回退本机中文字体） */
+  --md-font-brand: "Google Sans", "Google Sans Flex", "Roboto", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "微软雅黑", sans-serif;
+  --md-font-plain: "Roboto", "Google Sans Text", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei UI", "微软雅黑", sans-serif;
+  --md-font-mono: "JetBrains Mono", "Roboto Mono", "Consolas", "Courier New", monospace;
+
+  /* Google 品牌四色与 Workspace 固定色（品牌/图表专用，角色色请用 --md-primary 等） */
+  --g-blue: #4285F4; --g-red: #EA4335; --g-yellow: #FBBC04; --g-green: #34A853;
+  --ws-blue: #1A73E8; --ws-blue-container: #E8F0FE; --ws-on-blue-container: #1967D2;
+  --ws-bg: #F8F9FA; --ws-border: #DADCE0; --ws-text: #202124; --ws-text-secondary: #5F6368;
+
+  /* 间距（4dp 基线，8dp 主网格） */
+  --md-space-0: 0px;
+  --md-space-1: 4px;
+  --md-space-2: 8px;
+  --md-space-3: 12px;
+  --md-space-4: 16px;
+  --md-space-5: 20px;
+  --md-space-6: 24px;
+  --md-space-7: 28px;
+  --md-space-8: 32px;
+  --md-space-10: 40px;
+  --md-space-12: 48px;
+  --md-space-16: 64px;
+  --md-space-20: 80px;
+
+  /* 形状圆角（M3 10 级尺度；胶囊请用 --md-shape-full 而非 50%） */
+  --md-shape-none: 0px;
+  --md-shape-extra-small: 4px;
+  --md-shape-small: 8px;
+  --md-shape-medium: 12px;
+  --md-shape-large: 16px;
+  --md-shape-large-increased: 20px;
+  --md-shape-extra-large: 28px;
+  --md-shape-extra-large-increased: 32px;
+  --md-shape-extra-extra-large: 48px;
+  --md-shape-full: 9999px;
+
+  /* 海拔阴影（M3 双层阴影；同层卡片优先靠表面色调差分层，阴影克制） */
+  --md-elevation-0: none;
+  --md-elevation-1: 0 1px 2px 0 rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-elevation-2: 0 1px 2px 0 rgba(0, 0, 0, 0.30), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-elevation-3: 0 1px 3px 0 rgba(0, 0, 0, 0.30), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
+  --md-elevation-4: 0 2px 3px 0 rgba(0, 0, 0, 0.30), 0 6px 10px 4px rgba(0, 0, 0, 0.15);
+  --md-elevation-5: 0 4px 4px 0 rgba(0, 0, 0, 0.30), 0 8px 12px 6px rgba(0, 0, 0, 0.15);
+
+  /* 交互状态层不透明度（用 currentColor 叠加） */
+  --md-state-hover: 0.08;
+  --md-state-focus: 0.1;
+  --md-state-pressed: 0.1;
+  --md-state-dragged: 0.16;
+  --md-state-disabled-content: 0.38;
+  --md-state-disabled-container: 0.12;
+  --md-scrim-opacity: 0.32;
+  --md-scrim: rgba(0, 0, 0, 0.32);
+
+  /* 动效：缓动曲线（traditional fallback，适用于所有属性） */
+  --md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  /* 动效：M3 弹簧 Web 近似曲线（spatial 带 y>1 过冲，仅可用于 transform；effects 不过冲可用于颜色/透明度） */
+  --md-spring-expressive-fast-spatial: cubic-bezier(0.42, 1.67, 0.21, 0.90);
+  --md-spring-expressive-spatial: cubic-bezier(0.38, 1.21, 0.22, 1.00);
+  --md-spring-expressive-slow-spatial: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --md-spring-standard-fast-spatial: cubic-bezier(0.27, 1.06, 0.18, 1.00);
+  --md-spring-standard-spatial: cubic-bezier(0.27, 1.06, 0.18, 1.00);
+  --md-spring-standard-slow-spatial: cubic-bezier(0.27, 1.06, 0.18, 1.00);
+  --md-spring-fast-effects: cubic-bezier(0.31, 0.94, 0.34, 1.00);
+  --md-spring-effects: cubic-bezier(0.34, 0.80, 0.34, 1.00);
+  --md-spring-slow-effects: cubic-bezier(0.34, 0.88, 0.34, 1.00);
+
+  /* 动效时长 */
+  --md-dur-short1: 50ms; --md-dur-short2: 100ms; --md-dur-short3: 150ms; --md-dur-short4: 200ms;
+  --md-dur-medium1: 250ms; --md-dur-medium2: 300ms; --md-dur-medium3: 350ms; --md-dur-medium4: 400ms;
+  --md-dur-long1: 450ms; --md-dur-long2: 500ms; --md-dur-long3: 550ms; --md-dur-long4: 600ms;
+}
+
+/* M3 基线紫 (m3-purple) · seed #6750A4 · tonal · Light */
+:root, .md-theme-m3-purple {
+  --md-primary: #65558F;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #E9DDFF;
+  --md-on-primary-container: #4D3D75;
+  --md-secondary: #625B71;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #E8DEF8;
+  --md-on-secondary-container: #4A4458;
+  --md-tertiary: #7E5260;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #FFD9E3;
+  --md-on-tertiary-container: #633B48;
+  --md-error: #BA1A1A;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #FFDAD6;
+  --md-on-error-container: #93000A;
+  --md-surface: #FDF7FF;
+  --md-surface-dim: #DED8E0;
+  --md-surface-bright: #FDF7FF;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #F8F2FA;
+  --md-surface-container: #F2ECF4;
+  --md-surface-container-high: #ECE6EE;
+  --md-surface-container-highest: #E6E0E9;
+  --md-on-surface: #1D1B20;
+  --md-on-surface-variant: #49454E;
+  --md-outline: #7A757F;
+  --md-outline-variant: #CAC4CF;
+  --md-inverse-surface: #322F35;
+  --md-inverse-on-surface: #F5EFF7;
+  --md-inverse-primary: #CFBDFE;
+  --md-background: #FDF7FF;
+  --md-on-background: #1D1B20;
+  --md-surface-tint: #65558F;
+  --md-success: #006C45;
+  --md-on-success: #FFFFFF;
+  --md-success-container: #8EF7BE;
+  --md-on-success-container: #005233;
+  --md-warning: #825500;
+  --md-on-warning: #FFFFFF;
+  --md-warning-container: #FFDDB4;
+  --md-on-warning-container: #633F00;
+  --md-info: #3356C2;
+  --md-on-info: #FFFFFF;
+  --md-info-container: #DCE1FF;
+  --md-on-info-container: #103CA9;
+  --md-error-text: #BA1A1A;
+}
+
+/* 谷歌晴空蓝 (google-blue) · seed #1A73E8 · tonal · Light */
+.md-theme-google-blue {
+  --md-primary: #005BC0;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D8E2FF;
+  --md-on-primary-container: #004493;
+  --md-secondary: #565E71;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #DBE2F9;
+  --md-on-secondary-container: #3F4759;
+  --md-tertiary: #715574;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #FBD7FC;
+  --md-on-tertiary-container: #583E5B;
+  --md-error: #BA1A1A;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #FFDAD6;
+  --md-on-error-container: #93000A;
+  --md-surface: #F9F9FF;
+  --md-surface-dim: #D9D9E0;
+  --md-surface-bright: #F9F9FF;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #F3F3FA;
+  --md-surface-container: #EDEDF4;
+  --md-surface-container-high: #E8E7EE;
+  --md-surface-container-highest: #E2E2E9;
+  --md-on-surface: #1A1B20;
+  --md-on-surface-variant: #44474F;
+  --md-outline: #74777F;
+  --md-outline-variant: #C4C6D0;
+  --md-inverse-surface: #2F3036;
+  --md-inverse-on-surface: #F0F0F7;
+  --md-inverse-primary: #ADC7FF;
+  --md-background: #F9F9FF;
+  --md-on-background: #1A1B20;
+  --md-surface-tint: #005BC0;
+  --md-success: #006C45;
+  --md-on-success: #FFFFFF;
+  --md-success-container: #8EF7BE;
+  --md-on-success-container: #005233;
+  --md-warning: #825500;
+  --md-on-warning: #FFFFFF;
+  --md-warning-container: #FFDDB4;
+  --md-on-warning-container: #633F00;
+  --md-info: #005BC0;
+  --md-on-info: #FFFFFF;
+  --md-info-container: #D8E2FF;
+  --md-on-info-container: #004493;
+  --md-error-text: #BA1A1A;
+}
+
+/* 苔原绿 (tundra-green) · seed #3B6B4F · tonal · Light */
+.md-theme-tundra-green {
+  --md-primary: #296A48;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #ADF2C6;
+  --md-on-primary-container: #075232;
+  --md-secondary: #4E6355;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #D1E8D6;
+  --md-on-secondary-container: #374B3E;
+  --md-tertiary: #3B6471;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #BFE9F8;
+  --md-on-tertiary-container: #224C58;
+  --md-error: #BA1A1A;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #FFDAD6;
+  --md-on-error-container: #93000A;
+  --md-surface: #F6FBF4;
+  --md-surface-dim: #D6DBD5;
+  --md-surface-bright: #F6FBF4;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #F0F5EE;
+  --md-surface-container: #EAEFE8;
+  --md-surface-container-high: #E4EAE3;
+  --md-surface-container-highest: #DFE4DD;
+  --md-on-surface: #171D19;
+  --md-on-surface-variant: #404942;
+  --md-outline: #717972;
+  --md-outline-variant: #C0C9C0;
+  --md-inverse-surface: #2C322D;
+  --md-inverse-on-surface: #EDF2EB;
+  --md-inverse-primary: #92D5AB;
+  --md-background: #F6FBF4;
+  --md-on-background: #171D19;
+  --md-surface-tint: #296A48;
+  --md-success: #006D42;
+  --md-on-success: #FFFFFF;
+  --md-success-container: #91F7BB;
+  --md-on-success-container: #005231;
+  --md-warning: #7B5900;
+  --md-on-warning: #FFFFFF;
+  --md-warning-container: #FFDEA4;
+  --md-on-warning-container: #5D4200;
+  --md-info: #00629E;
+  --md-on-info: #FFFFFF;
+  --md-info-container: #CFE5FF;
+  --md-on-info-container: #004A78;
+  --md-error-text: #BA1A1A;
+}
+
+/* 落日暖陶 (terracotta) · seed #B44B34 · tonal · Light */
+.md-theme-terracotta {
+  --md-primary: #904B3C;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #FFDAD3;
+  --md-on-primary-container: #733426;
+  --md-secondary: #77574F;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #FFDAD3;
+  --md-on-secondary-container: #5D3F39;
+  --md-tertiary: #6E5D2E;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #F8E0A6;
+  --md-on-tertiary-container: #544519;
+  --md-error: #BA1A1A;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #FFDAD6;
+  --md-on-error-container: #93000A;
+  --md-surface: #FFF8F6;
+  --md-surface-dim: #E8D6D2;
+  --md-surface-bright: #FFF8F6;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #FFF0ED;
+  --md-surface-container: #FCEAE6;
+  --md-surface-container-high: #F7E4E0;
+  --md-surface-container-highest: #F1DFDB;
+  --md-on-surface: #231917;
+  --md-on-surface-variant: #534340;
+  --md-outline: #85736F;
+  --md-outline-variant: #D8C2BD;
+  --md-inverse-surface: #392E2C;
+  --md-inverse-on-surface: #FFEDE9;
+  --md-inverse-primary: #FFB4A4;
+  --md-background: #FFF8F6;
+  --md-on-background: #231917;
+  --md-surface-tint: #904B3C;
+  --md-success: #326B22;
+  --md-on-success: #FFFFFF;
+  --md-success-container: #B3F49A;
+  --md-on-success-container: #19520B;
+  --md-warning: #825500;
+  --md-on-warning: #FFFFFF;
+  --md-warning-container: #FFDDB4;
+  --md-on-warning-container: #633F00;
+  --md-info: #3356C2;
+  --md-on-info: #FFFFFF;
+  --md-info-container: #DCE1FF;
+  --md-on-info-container: #103CA9;
+  --md-error-text: #BA1A1A;
+}
+
+/* 蔷薇绯粉 (rose-vibrant) · seed #B34A6E · tonal · Light */
+.md-theme-rose-vibrant {
+  --md-primary: #9B3E5E;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #FFD9E1;
+  --md-on-primary-container: #7D2747;
+  --md-secondary: #74565E;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #FFD9E1;
+  --md-on-secondary-container: #5B3F46;
+  --md-tertiary: #7C5734;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #FFDCC0;
+  --md-on-tertiary-container: #613F1F;
+  --md-error: #BA1A1A;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #FFDAD6;
+  --md-on-error-container: #93000A;
+  --md-surface: #FFF8F8;
+  --md-surface-dim: #E6D6D9;
+  --md-surface-bright: #FFF8F8;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #FFF0F2;
+  --md-surface-container: #FBEAEC;
+  --md-surface-container-high: #F5E4E7;
+  --md-surface-container-highest: #EFDFE1;
+  --md-on-surface: #22191B;
+  --md-on-surface-variant: #514346;
+  --md-outline: #837376;
+  --md-outline-variant: #D6C2C5;
+  --md-inverse-surface: #382E30;
+  --md-inverse-on-surface: #FEEDEF;
+  --md-inverse-primary: #FFB1C6;
+  --md-background: #FFF8F8;
+  --md-on-background: #22191B;
+  --md-surface-tint: #9B3E5E;
+  --md-success: #326B22;
+  --md-on-success: #FFFFFF;
+  --md-success-container: #B3F49A;
+  --md-on-success-container: #19520B;
+  --md-warning: #825500;
+  --md-on-warning: #FFFFFF;
+  --md-warning-container: #FFDDB4;
+  --md-on-warning-container: #633F00;
+  --md-info: #3356C2;
+  --md-on-info: #FFFFFF;
+  --md-info-container: #DCE1FF;
+  --md-on-info-container: #103CA9;
+  --md-error-text: #BA1A1A;
+}
+
+/* 墨石灰蓝 (ink-neutral) · seed #3C4043 · neutral · Light */
+.md-theme-ink-neutral {
+  --md-primary: #536069;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D7E4EE;
+  --md-on-primary-container: #3C4850;
+  --md-secondary: #585F64;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #DCE3E9;
+  --md-on-secondary-container: #41484D;
+  --md-tertiary: #4E616D;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #D1E5F3;
+  --md-on-tertiary-container: #364955;
+  --md-error: #BA1A1A;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #FFDAD6;
+  --md-on-error-container: #93000A;
+  --md-surface: #FBF9F9;
+  --md-surface-dim: #DBD9DA;
+  --md-surface-bright: #FBF9F9;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #F5F3F4;
+  --md-surface-container: #EFEDEE;
+  --md-surface-container-high: #E9E8E8;
+  --md-surface-container-highest: #E4E2E3;
+  --md-on-surface: #1B1C1C;
+  --md-on-surface-variant: #464747;
+  --md-outline: #777778;
+  --md-outline-variant: #C7C6C7;
+  --md-inverse-surface: #303031;
+  --md-inverse-on-surface: #F2F0F1;
+  --md-inverse-primary: #BBC8D2;
+  --md-background: #FBF9F9;
+  --md-on-background: #1B1C1C;
+  --md-surface-tint: #536069;
+  --md-success: #006C45;
+  --md-on-success: #FFFFFF;
+  --md-success-container: #8EF7BE;
+  --md-on-success-container: #005233;
+  --md-warning: #7B5900;
+  --md-on-warning: #FFFFFF;
+  --md-warning-container: #FFDEA4;
+  --md-on-warning-container: #5D4200;
+  --md-info: #00629E;
+  --md-on-info: #FFFFFF;
+  --md-info-container: #CFE5FF;
+  --md-on-info-container: #004A78;
+  --md-error-text: #BA1A1A;
+}
+
+/* M3 基线紫 · Dark */
+:root.md-dark, .md-theme-m3-purple.md-dark {
+  --md-primary: #CFBDFE;
+  --md-on-primary: #36275D;
+  --md-primary-container: #4D3D75;
+  --md-on-primary-container: #E9DDFF;
+  --md-secondary: #CBC2DB;
+  --md-on-secondary: #332D41;
+  --md-secondary-container: #4A4458;
+  --md-on-secondary-container: #E8DEF8;
+  --md-tertiary: #EFB8C8;
+  --md-on-tertiary: #4A2532;
+  --md-tertiary-container: #633B48;
+  --md-on-tertiary-container: #FFD9E3;
+  --md-error: #FFB4AB;
+  --md-on-error: #690005;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+  --md-surface: #141218;
+  --md-surface-dim: #141218;
+  --md-surface-bright: #3B383E;
+  --md-surface-container-lowest: #0F0D13;
+  --md-surface-container-low: #1D1B20;
+  --md-surface-container: #211F24;
+  --md-surface-container-high: #2B292F;
+  --md-surface-container-highest: #36343A;
+  --md-on-surface: #E6E0E9;
+  --md-on-surface-variant: #CAC4CF;
+  --md-outline: #948F99;
+  --md-outline-variant: #49454E;
+  --md-inverse-surface: #E6E0E9;
+  --md-inverse-on-surface: #322F35;
+  --md-inverse-primary: #65558F;
+  --md-background: #141218;
+  --md-on-background: #E6E0E9;
+  --md-surface-tint: #CFBDFE;
+  --md-success: #72DBA4;
+  --md-on-success: #003822;
+  --md-success-container: #005233;
+  --md-on-success-container: #8EF7BE;
+  --md-warning: #FFB952;
+  --md-on-warning: #452B00;
+  --md-warning-container: #633F00;
+  --md-on-warning-container: #FFDDB4;
+  --md-info: #B6C4FF;
+  --md-on-info: #00277F;
+  --md-info-container: #103CA9;
+  --md-on-info-container: #DCE1FF;
+  --md-error-text: #FFB4AB;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.md-light) {
+    --md-primary: #CFBDFE;
+    --md-on-primary: #36275D;
+    --md-primary-container: #4D3D75;
+    --md-on-primary-container: #E9DDFF;
+    --md-secondary: #CBC2DB;
+    --md-on-secondary: #332D41;
+    --md-secondary-container: #4A4458;
+    --md-on-secondary-container: #E8DEF8;
+    --md-tertiary: #EFB8C8;
+    --md-on-tertiary: #4A2532;
+    --md-tertiary-container: #633B48;
+    --md-on-tertiary-container: #FFD9E3;
+    --md-error: #FFB4AB;
+    --md-on-error: #690005;
+    --md-error-container: #93000A;
+    --md-on-error-container: #FFDAD6;
+    --md-surface: #141218;
+    --md-surface-dim: #141218;
+    --md-surface-bright: #3B383E;
+    --md-surface-container-lowest: #0F0D13;
+    --md-surface-container-low: #1D1B20;
+    --md-surface-container: #211F24;
+    --md-surface-container-high: #2B292F;
+    --md-surface-container-highest: #36343A;
+    --md-on-surface: #E6E0E9;
+    --md-on-surface-variant: #CAC4CF;
+    --md-outline: #948F99;
+    --md-outline-variant: #49454E;
+    --md-inverse-surface: #E6E0E9;
+    --md-inverse-on-surface: #322F35;
+    --md-inverse-primary: #65558F;
+    --md-background: #141218;
+    --md-on-background: #E6E0E9;
+    --md-surface-tint: #CFBDFE;
+    --md-success: #72DBA4;
+    --md-on-success: #003822;
+    --md-success-container: #005233;
+    --md-on-success-container: #8EF7BE;
+    --md-warning: #FFB952;
+    --md-on-warning: #452B00;
+    --md-warning-container: #633F00;
+    --md-on-warning-container: #FFDDB4;
+    --md-info: #B6C4FF;
+    --md-on-info: #00277F;
+    --md-info-container: #103CA9;
+    --md-on-info-container: #DCE1FF;
+    --md-error-text: #FFB4AB;
+  }
+}
+
+/* 谷歌晴空蓝 · Dark */
+.md-theme-google-blue.md-dark {
+  --md-primary: #ADC7FF;
+  --md-on-primary: #002E68;
+  --md-primary-container: #004493;
+  --md-on-primary-container: #D8E2FF;
+  --md-secondary: #BFC6DC;
+  --md-on-secondary: #283041;
+  --md-secondary-container: #3F4759;
+  --md-on-secondary-container: #DBE2F9;
+  --md-tertiary: #DEBCDF;
+  --md-on-tertiary: #402843;
+  --md-tertiary-container: #583E5B;
+  --md-on-tertiary-container: #FBD7FC;
+  --md-error: #FFB4AB;
+  --md-on-error: #690005;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+  --md-surface: #111318;
+  --md-surface-dim: #111318;
+  --md-surface-bright: #37393E;
+  --md-surface-container-lowest: #0C0E13;
+  --md-surface-container-low: #1A1B20;
+  --md-surface-container: #1E1F25;
+  --md-surface-container-high: #282A2F;
+  --md-surface-container-highest: #33353A;
+  --md-on-surface: #E2E2E9;
+  --md-on-surface-variant: #C4C6D0;
+  --md-outline: #8E9099;
+  --md-outline-variant: #44474F;
+  --md-inverse-surface: #E2E2E9;
+  --md-inverse-on-surface: #2F3036;
+  --md-inverse-primary: #435E91;
+  --md-background: #111318;
+  --md-on-background: #E2E2E9;
+  --md-surface-tint: #ADC7FF;
+  --md-success: #72DBA4;
+  --md-on-success: #003822;
+  --md-success-container: #005233;
+  --md-on-success-container: #8EF7BE;
+  --md-warning: #FFB952;
+  --md-on-warning: #452B00;
+  --md-warning-container: #633F00;
+  --md-on-warning-container: #FFDDB4;
+  --md-info: #ADC7FF;
+  --md-on-info: #002E68;
+  --md-info-container: #004493;
+  --md-on-info-container: #D8E2FF;
+  --md-error-text: #FFB4AB;
+}
+
+/* 苔原绿 · Dark */
+.md-theme-tundra-green.md-dark {
+  --md-primary: #92D5AB;
+  --md-on-primary: #003920;
+  --md-primary-container: #075232;
+  --md-on-primary-container: #ADF2C6;
+  --md-secondary: #B5CCBA;
+  --md-on-secondary: #213528;
+  --md-secondary-container: #374B3E;
+  --md-on-secondary-container: #D1E8D6;
+  --md-tertiary: #A3CDDC;
+  --md-on-tertiary: #043541;
+  --md-tertiary-container: #224C58;
+  --md-on-tertiary-container: #BFE9F8;
+  --md-error: #FFB4AB;
+  --md-on-error: #690005;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+  --md-surface: #0F1511;
+  --md-surface-dim: #0F1511;
+  --md-surface-bright: #353B36;
+  --md-surface-container-lowest: #0A0F0C;
+  --md-surface-container-low: #171D19;
+  --md-surface-container: #1B211D;
+  --md-surface-container-high: #262B27;
+  --md-surface-container-highest: #313632;
+  --md-on-surface: #DFE4DD;
+  --md-on-surface-variant: #C0C9C0;
+  --md-outline: #8A938B;
+  --md-outline-variant: #404942;
+  --md-inverse-surface: #DFE4DD;
+  --md-inverse-on-surface: #2C322D;
+  --md-inverse-primary: #296A48;
+  --md-background: #0F1511;
+  --md-on-background: #DFE4DD;
+  --md-surface-tint: #92D5AB;
+  --md-success: #75DAA1;
+  --md-on-success: #003920;
+  --md-success-container: #005231;
+  --md-on-success-container: #91F7BB;
+  --md-warning: #F7BD3D;
+  --md-on-warning: #412D00;
+  --md-warning-container: #5D4200;
+  --md-on-warning-container: #FFDEA4;
+  --md-info: #9ACBFF;
+  --md-on-info: #003355;
+  --md-info-container: #004A78;
+  --md-on-info-container: #CFE5FF;
+  --md-error-text: #FFB4AB;
+}
+
+/* 落日暖陶 · Dark */
+.md-theme-terracotta.md-dark {
+  --md-primary: #FFB4A4;
+  --md-on-primary: #561F13;
+  --md-primary-container: #733426;
+  --md-on-primary-container: #FFDAD3;
+  --md-secondary: #E7BDB4;
+  --md-on-secondary: #442A24;
+  --md-secondary-container: #5D3F39;
+  --md-on-secondary-container: #FFDAD3;
+  --md-tertiary: #DBC58C;
+  --md-on-tertiary: #3C2F04;
+  --md-tertiary-container: #544519;
+  --md-on-tertiary-container: #F8E0A6;
+  --md-error: #FFB4AB;
+  --md-on-error: #690005;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+  --md-surface: #1A110F;
+  --md-surface-dim: #1A110F;
+  --md-surface-bright: #423734;
+  --md-surface-container-lowest: #140C0A;
+  --md-surface-container-low: #231917;
+  --md-surface-container: #271D1B;
+  --md-surface-container-high: #322825;
+  --md-surface-container-highest: #3D3230;
+  --md-on-surface: #F1DFDB;
+  --md-on-surface-variant: #D8C2BD;
+  --md-outline: #A08C88;
+  --md-outline-variant: #534340;
+  --md-inverse-surface: #F1DFDB;
+  --md-inverse-on-surface: #392E2C;
+  --md-inverse-primary: #904B3C;
+  --md-background: #1A110F;
+  --md-on-background: #F1DFDB;
+  --md-surface-tint: #FFB4A4;
+  --md-success: #98D781;
+  --md-on-success: #073900;
+  --md-success-container: #19520B;
+  --md-on-success-container: #B3F49A;
+  --md-warning: #FFB952;
+  --md-on-warning: #452B00;
+  --md-warning-container: #633F00;
+  --md-on-warning-container: #FFDDB4;
+  --md-info: #B6C4FF;
+  --md-on-info: #00277F;
+  --md-info-container: #103CA9;
+  --md-on-info-container: #DCE1FF;
+  --md-error-text: #FFB4AB;
+}
+
+/* 蔷薇绯粉 · Dark */
+.md-theme-rose-vibrant.md-dark {
+  --md-primary: #FFB1C6;
+  --md-on-primary: #600E30;
+  --md-primary-container: #7D2747;
+  --md-on-primary-container: #FFD9E1;
+  --md-secondary: #E3BDC5;
+  --md-on-secondary: #422930;
+  --md-secondary-container: #5B3F46;
+  --md-on-secondary-container: #FFD9E1;
+  --md-tertiary: #EEBD93;
+  --md-on-tertiary: #472A0B;
+  --md-tertiary-container: #613F1F;
+  --md-on-tertiary-container: #FFDCC0;
+  --md-error: #FFB4AB;
+  --md-on-error: #690005;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+  --md-surface: #191113;
+  --md-surface-dim: #191113;
+  --md-surface-bright: #413739;
+  --md-surface-container-lowest: #140C0E;
+  --md-surface-container-low: #22191B;
+  --md-surface-container: #261D1F;
+  --md-surface-container-high: #31282A;
+  --md-surface-container-highest: #3C3234;
+  --md-on-surface: #EFDFE1;
+  --md-on-surface-variant: #D6C2C5;
+  --md-outline: #9E8C90;
+  --md-outline-variant: #514346;
+  --md-inverse-surface: #EFDFE1;
+  --md-inverse-on-surface: #382E30;
+  --md-inverse-primary: #8C4A5E;
+  --md-background: #191113;
+  --md-on-background: #EFDFE1;
+  --md-surface-tint: #FFB1C6;
+  --md-success: #98D781;
+  --md-on-success: #073900;
+  --md-success-container: #19520B;
+  --md-on-success-container: #B3F49A;
+  --md-warning: #FFB952;
+  --md-on-warning: #452B00;
+  --md-warning-container: #633F00;
+  --md-on-warning-container: #FFDDB4;
+  --md-info: #B6C4FF;
+  --md-on-info: #00277F;
+  --md-info-container: #103CA9;
+  --md-on-info-container: #DCE1FF;
+  --md-error-text: #FFB4AB;
+}
+
+/* 墨石灰蓝 · Dark */
+.md-theme-ink-neutral.md-dark {
+  --md-primary: #BBC8D2;
+  --md-on-primary: #26323A;
+  --md-primary-container: #3C4850;
+  --md-on-primary-container: #D7E4EE;
+  --md-secondary: #C0C7CD;
+  --md-on-secondary: #2A3136;
+  --md-secondary-container: #41484D;
+  --md-on-secondary-container: #DCE3E9;
+  --md-tertiary: #B5C9D7;
+  --md-on-tertiary: #20333D;
+  --md-tertiary-container: #364955;
+  --md-on-tertiary-container: #D1E5F3;
+  --md-error: #FFB4AB;
+  --md-on-error: #690005;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+  --md-surface: #131314;
+  --md-surface-dim: #131314;
+  --md-surface-bright: #39393A;
+  --md-surface-container-lowest: #0D0E0F;
+  --md-surface-container-low: #1B1C1C;
+  --md-surface-container: #1F2020;
+  --md-surface-container-high: #292A2B;
+  --md-surface-container-highest: #343536;
+  --md-on-surface: #E4E2E3;
+  --md-on-surface-variant: #C7C6C7;
+  --md-outline: #919091;
+  --md-outline-variant: #464747;
+  --md-inverse-surface: #E4E2E3;
+  --md-inverse-on-surface: #303031;
+  --md-inverse-primary: #536069;
+  --md-background: #131314;
+  --md-on-background: #E4E2E3;
+  --md-surface-tint: #BBC8D2;
+  --md-success: #72DBA4;
+  --md-on-success: #003822;
+  --md-success-container: #005233;
+  --md-on-success-container: #8EF7BE;
+  --md-warning: #F7BD3D;
+  --md-on-warning: #412D00;
+  --md-warning-container: #5D4200;
+  --md-on-warning-container: #FFDEA4;
+  --md-info: #9ACBFF;
+  --md-on-info: #003355;
+  --md-info-container: #004A78;
+  --md-on-info-container: #CFE5FF;
+  --md-error-text: #FFB4AB;
+}
+
+.md-type-display-large {
+  font-family: var(--md-font-brand);
+  font-size: 57px;
+  line-height: 64px;
+  font-weight: 400;
+  letter-spacing: -0.0044em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-display-medium {
+  font-family: var(--md-font-brand);
+  font-size: 45px;
+  line-height: 52px;
+  font-weight: 400;
+  letter-spacing: 0em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-display-small {
+  font-family: var(--md-font-brand);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 400;
+  letter-spacing: 0em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-headline-large {
+  font-family: var(--md-font-brand);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: 0em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-headline-medium {
+  font-family: var(--md-font-brand);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-headline-small {
+  font-family: var(--md-font-brand);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-title-large {
+  font-family: var(--md-font-brand);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-title-medium {
+  font-family: var(--md-font-plain);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.0094em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-title-small {
+  font-family: var(--md-font-plain);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.0071em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-body-large {
+  font-family: var(--md-font-plain);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.0313em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-body-medium {
+  font-family: var(--md-font-plain);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.0179em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-body-small {
+  font-family: var(--md-font-plain);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.0333em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-label-large {
+  font-family: var(--md-font-plain);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.0071em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-label-medium {
+  font-family: var(--md-font-plain);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.0417em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+.md-type-label-small {
+  font-family: var(--md-font-plain);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.0455em; /* 中文正文建议 letter-spacing: 0 ~ 0.01em */
+}
+
+
+/* ---------------- 基础表面与组件 ---------------- */
+.md-surface { background: var(--md-surface); color: var(--md-on-surface); }
+.md-elevated-1 { background: var(--md-surface-container-low); box-shadow: var(--md-elevation-1); }
+.md-elevated-2 { background: var(--md-surface-container); box-shadow: var(--md-elevation-2); }
+.md-elevated-3 { background: var(--md-surface-container-high); box-shadow: var(--md-elevation-3); }
+
+/* 交互状态层：::after 用 currentColor 叠色，符合 M3 "状态层颜色取内容前景色" 规则 */
+.md-interactive { position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.md-interactive::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity 150ms var(--md-ease-standard);
+}
+.md-interactive:hover::after { opacity: var(--md-state-hover); }
+.md-interactive:focus-visible::after { opacity: var(--md-state-focus); }
+.md-interactive:active::after { opacity: var(--md-state-pressed); }
+.md-interactive:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+.md-interactive:disabled, .md-interactive[aria-disabled="true"] { cursor: not-allowed; pointer-events: none; }
+
+/* 按钮：高 40px，胶囊圆角，最小触控热区由外层或 ::before 扩展至 48px */
+.md-btn {
+  box-sizing: border-box; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 0 24px; border: none; cursor: pointer; text-decoration: none;
+  border-radius: var(--md-shape-full); font-family: var(--md-font-plain);
+  font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0;
+  background: var(--md-primary); color: var(--md-on-primary);
+  transition: transform 200ms var(--md-spring-standard-spatial), box-shadow 150ms var(--md-ease-standard);
+}
+.md-btn--tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.md-btn--outlined { background: transparent; color: var(--md-primary); border: 1px solid var(--md-outline); padding: 0 23px; }
+.md-btn--text { background: transparent; color: var(--md-primary); padding: 0 12px; }
+.md-btn--elevated { background: var(--md-surface-container-low); color: var(--md-primary); box-shadow: var(--md-elevation-1); }
+.md-btn--danger { background: var(--md-error); color: var(--md-on-error); }
+.md-btn--danger-tonal { background: var(--md-error-container); color: var(--md-on-error-container); }
+.md-btn[aria-disabled="true"] { opacity: 0.38; }
+
+/* 卡片：圆角 12px，内边距 16px；不要在同一张卡上叠加重阴影和描边 */
+.md-card {
+  box-sizing: border-box; border-radius: var(--md-shape-medium); padding: 16px;
+  background: var(--md-surface-container-low); color: var(--md-on-surface);
+  box-shadow: var(--md-elevation-1); font-family: var(--md-font-plain);
+  transition: box-shadow 200ms var(--md-ease-standard), transform 250ms var(--md-spring-standard-spatial);
+}
+.md-card--filled { background: var(--md-surface-container-highest); box-shadow: none; }
+.md-card--outlined { background: var(--md-surface); box-shadow: none; border: 1px solid var(--md-outline-variant); }
+.md-card--tonal { background: var(--md-primary-container); color: var(--md-on-primary-container); box-shadow: none; }
+.md-card--interactive:hover { box-shadow: var(--md-elevation-2); }
+.md-card--filled.md-card--interactive:hover, .md-card--outlined.md-card--interactive:hover { box-shadow: var(--md-elevation-1); }
+.md-card__title { margin: 0 0 6px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0; color: inherit; }
+.md-card__body { margin: 0; font-size: 14px; line-height: 1.55; color: var(--md-on-surface-variant); letter-spacing: 0; }
+.md-card--tonal .md-card__body { color: var(--md-on-primary-container); }
+
+/* Chip：官方圆角 8px（small），选中态用 secondary-container + 对勾（不只靠颜色） */
+.md-chip {
+  box-sizing: border-box; height: 32px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 12px; border-radius: var(--md-shape-small); border: 1px solid var(--md-outline);
+  background: transparent; color: var(--md-on-surface-variant); font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: var(--md-font-plain);
+}
+.md-chip--selected { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; }
+
+/* 表单：Filled 与 Outlined */
+.md-field {
+  box-sizing: border-box; width: 100%; height: 56px; padding: 0 16px;
+  border: none; border-bottom: 1px solid var(--md-on-surface-variant);
+  border-radius: 4px 4px 0 0; background: var(--md-surface-container-highest);
+  color: var(--md-on-surface); font-size: 16px; font-family: var(--md-font-plain); outline: none;
+  transition: border-color 150ms var(--md-ease-standard), box-shadow 150ms var(--md-ease-standard);
+}
+.md-field:focus { border-bottom: 2px solid var(--md-primary); padding-bottom: 1px; }
+.md-field--outlined { border: 1px solid var(--md-outline); border-radius: var(--md-shape-extra-small); background: var(--md-surface); }
+.md-field--outlined:focus { border: 2px solid var(--md-primary); padding: 0 15px; }
+
+/* 弹窗、遮罩、Snackbar */
+.md-dialog { background: var(--md-surface-container-high); color: var(--md-on-surface); border-radius: var(--md-shape-extra-large); box-shadow: var(--md-elevation-3); padding: 24px; }
+.md-snackbar { background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); border-radius: var(--md-shape-extra-small); box-shadow: var(--md-elevation-3); padding: 14px 16px; }
+.md-snackbar a, .md-snackbar button { color: var(--md-inverse-primary); font-weight: 500; background: none; border: none; }
+
+/* Callout 提示块（Word/PPT 圆角提示卡的直接参照） */
+.md-callout { border-radius: var(--md-shape-medium); padding: 12px 16px; border-left: 4px solid var(--md-primary); background: var(--md-primary-container); color: var(--md-on-primary-container); font-size: 14px; line-height: 1.55; }
+.md-callout--success { background: var(--md-success-container); color: var(--md-on-success-container); border-left-color: var(--md-success); }
+.md-callout--warning { background: var(--md-warning-container); color: var(--md-on-warning-container); border-left-color: var(--md-warning); }
+.md-callout--error { background: var(--md-error-container); color: var(--md-on-error-container); border-left-color: var(--md-error); }
+.md-callout--info { background: var(--md-info-container); color: var(--md-on-info-container); border-left-color: var(--md-info); }
+
+/* 表格：水平细分割线，禁止粗黑全网格；数字用等宽数字 */
+.md-table { width: 100%; border-collapse: collapse; font-family: var(--md-font-plain); font-size: 14px; color: var(--md-on-surface); font-variant-numeric: tabular-nums; }
+.md-table th { background: var(--md-surface-container); color: var(--md-on-surface); font-weight: 500; text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--md-outline-variant); }
+.md-table td { padding: 12px 14px; border-bottom: 1px solid var(--md-outline-variant); color: var(--md-on-surface); }
+.md-table tbody tr:hover { background: var(--md-surface-container-low); }
+
+/* 导航胶囊指示器 */
+.md-nav-item { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 16px; border-radius: var(--md-shape-small); color: var(--md-on-surface-variant); font-size: 12px; font-weight: 500; cursor: pointer; }
+.md-nav-item--active { color: var(--md-on-surface); font-weight: 700; }
+.md-nav-item--active .md-nav-pill { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.md-nav-pill { display: inline-flex; align-items: center; justify-content: center; height: 32px; min-width: 56px; padding: 0 16px; border-radius: var(--md-shape-full); transition: background 200ms var(--md-ease-standard), transform 300ms var(--md-spring-standard-spatial); }
+
+/* 动效工具类 */
+.md-trans-standard { transition: transform 300ms var(--md-ease-standard), opacity 200ms var(--md-ease-standard); }
+.md-trans-enter { transition: transform 350ms var(--md-ease-emphasized-decelerate), opacity 200ms var(--md-spring-effects); }
+.md-trans-exit { transition: transform 200ms var(--md-ease-standard-accelerate), opacity 150ms var(--md-ease-standard-accelerate); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 80ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--md-surface); color: var(--md-on-surface); font-family: var(--md-font-plain); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 32px 24px 64px; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+h1 { font-family: var(--md-font-brand); font-size: 30px; line-height: 38px; font-weight: 500; margin: 0; letter-spacing: 0; }
+.sub { margin: 6px 0 0; font-size: 14px; color: var(--md-on-surface-variant); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+.tab-btn { height: 36px; padding: 0 16px; border-radius: var(--md-shape-full); border: 1px solid var(--md-outline-variant); background: transparent; color: var(--md-on-surface-variant); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 200ms var(--md-ease-standard); }
+.tab-btn.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 28px; }
+.preset-card { border: 1.5px solid var(--md-outline-variant); border-radius: 16px; padding: 12px; cursor: pointer; background: var(--md-surface-container-lowest); color: var(--md-on-surface); text-align: left; transition: transform 250ms var(--md-spring-standard-spatial), border-color 150ms, box-shadow 200ms; }
+.preset-card:hover { transform: translateY(-2px); box-shadow: var(--md-elevation-1); }
+.preset-card.active { border-color: var(--md-primary); box-shadow: 0 0 0 3px var(--md-primary-container); }
+.pc-swatches { display: flex; height: 28px; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+.pc-swatches span { flex: 1; }
+.pc-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.pc-scene { font-size: 11px; color: var(--md-on-surface-variant); line-height: 1.4; }
+.section-title { font-size: 18px; font-weight: 500; margin: 28px 0 12px; letter-spacing: 0; }
+.surface-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 24px; }
+.surface-step { padding: 14px 12px; border-radius: 12px; font-size: 12px; }
+.surface-step code { display: block; margin-top: 6px; font-family: var(--md-font-mono); font-size: 11px; opacity: 0.85; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.kpi { font-family: var(--md-font-brand); font-size: 38px; font-weight: 500; color: var(--md-primary); line-height: 1.1; margin: 6px 0; }
+.pal-row { display: grid; grid-template-columns: repeat(13, minmax(0,1fr)); gap: 4px; margin-bottom: 14px; }
+.pal-cell { border: none; background: none; padding: 0; cursor: pointer; text-align: center; }
+.pal-chip { display: block; height: 36px; border-radius: 6px; border: 1px solid var(--md-outline-variant); transition: transform 150ms var(--md-ease-standard); }
+.pal-cell:hover .pal-chip { transform: scale(1.1); }
+.pal-label { display: block; font-size: 10px; font-family: var(--md-font-mono); color: var(--md-on-surface-variant); margin-top: 3px; }
+.copy-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px); opacity: 0; transition: transform 300ms var(--md-spring-standard-spatial), opacity 200ms var(--md-spring-effects); z-index: 99; font-size: 13px; }
+.copy-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+table { width: 100%; }
+.mono { font-family: var(--md-font-mono); font-size: 12px; }
+@media (max-width: 640px) { .pal-row { grid-template-columns: repeat(7, minmax(0,1fr)); } .surface-steps { grid-template-columns: repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>Material Design 美化 · 令牌画廊</h1>
+      <p class="sub" id="themeDesc"></p>
+    </div>
+    <div class="row" style="margin:0">
+      <button class="md-btn md-btn--outlined md-interactive" id="darkToggle">切换深色模式</button>
+      <button class="md-btn md-interactive" id="exportCss">复制当前主题 CSS</button>
+    </div>
+  </div>
+
+  <div class="controls" id="presetList" style="display:grid" ></div>
+
+  <div class="section-title">表面层级 · Surface Container 阶梯（不靠重阴影，靠明度台阶分层）</div>
+  <div class="surface-steps" id="surfaceSteps"></div>
+
+  <div class="grid-2">
+    <div class="md-card">
+      <div class="md-card__title">按钮家族 · 胶囊与层级配额</div>
+      <p class="md-card__body">Filled / Tonal / Outlined / Text 各司其职，每屏主按钮只有一个视觉重心。</p>
+      <div class="row">
+        <button class="md-btn md-interactive">主要操作</button>
+        <button class="md-btn md-btn--tonal md-interactive">次要操作</button>
+        <button class="md-btn md-btn--outlined md-interactive">描边按钮</button>
+        <button class="md-btn md-btn--text md-interactive">文字按钮</button>
+      </div>
+      <div class="row">
+        <span class="md-chip md-chip--selected">✓ 已选中筛选</span>
+        <span class="md-chip">未选标签</span>
+        <button class="md-chip md-interactive">可点击 Chip</button>
+      </div>
+    </div>
+    <div class="md-card md-card--filled">
+      <div class="md-card__title">填充卡片 + 语义状态色（与主题有限和谐但守护语义）</div>
+      <div class="kpi" id="kpiNum">+24.8%</div>
+      <div class="row" style="margin-top:8px">
+        <span id="badgeSuccess" style="padding:4px 10px;border-radius:8px;font-size:12px;font-weight:500">运行正常</span>
+        <span id="badgeWarning" style="padding:4px 10px;border-radius:8px;font-size:12px;font-weight:500">配额将至</span>
+        <span id="badgeError" style="padding:4px 10px;border-radius:8px;font-size:12px;font-weight:500">同步失败</span>
+      </div>
+      <div style="margin-top:12px;font-size:13px;color:var(--md-on-surface-variant)">数字使用 tabular-nums 等宽数字，长文本正文保持 onSurface 高对比。</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:16px">
+    <div class="md-card md-card--outlined">
+      <div class="md-card__title">导航指示器与表单状态层</div>
+      <div class="row" style="background:var(--md-surface-container);border-radius:12px;padding:8px;justify-content:space-around">
+        <div class="md-nav-item md-nav-item--active"><span class="md-nav-pill">首页</span><span>概览</span></div>
+        <div class="md-nav-item"><span class="md-nav-pill">文档</span><span>项目</span></div>
+        <div class="md-nav-item"><span class="md-nav-pill">数据</span><span>分析</span></div>
+      </div>
+      <div style="margin-top:14px"><input class="md-field" value="Material You 输入框状态" aria-label="示例输入框"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="md-callout"><strong>提示 Info：</strong>浅色容器配同色相深字（T90 配 T30），视觉温润不刺眼。</div>
+      <div class="md-callout md-callout--success"><strong>成功 Success：</strong>所有状态色对对比度均 ≥ 6:1。</div>
+      <div class="md-callout md-callout--warning"><strong>警告 Warning：</strong>守住琥珀黄色相领地（HCT 74°~96°），不被主题色染成橙色。</div>
+      <div class="md-callout md-callout--error"><strong>错误 Error：</strong>沿用官方 M3 Error 角色（HCT 色相 25°、彩度 84）。</div>
+    </div>
+  </div>
+
+  <div class="section-title">五条色调调色板（点击任意色块复制 Hex）</div>
+  <div class="md-card md-card--outlined" id="palettesBox"></div>
+
+  <div class="section-title">当前角色令牌与对比度自检表</div>
+  <div class="md-card md-card--outlined" style="padding:0;overflow:auto">
+    <table class="md-table" id="rolesTable"></table>
+  </div>
+</div>
+
+<div class="md-snackbar copy-toast" id="toast">已复制</div>
+
+<script>
+const DATA = {"m3-purple":{"label":"M3 基线紫","scene":"全局默认 / Material You 基因 / 品牌创意 / 通用产品","seed":"#6750A4","variant":"tonal","light":{"roles":{"primary":"#65558F","onPrimary":"#FFFFFF","primaryContainer":"#E9DDFF","onPrimaryContainer":"#4D3D75","secondary":"#625B71","onSecondary":"#FFFFFF","secondaryContainer":"#E8DEF8","onSecondaryContainer":"#4A4458","tertiary":"#7E5260","onTertiary":"#FFFFFF","tertiaryContainer":"#FFD9E3","onTertiaryContainer":"#633B48","error":"#BA1A1A","onError":"#FFFFFF","errorContainer":"#FFDAD6","onErrorContainer":"#93000A","surface":"#FDF7FF","surfaceDim":"#DED8E0","surfaceBright":"#FDF7FF","surfaceContainerLowest":"#FFFFFF","surfaceContainerLow":"#F8F2FA","surfaceContainer":"#F2ECF4","surfaceContainerHigh":"#ECE6EE","surfaceContainerHighest":"#E6E0E9","onSurface":"#1D1B20","onSurfaceVariant":"#49454E","outline":"#7A757F","outlineVariant":"#CAC4CF","inverseSurface":"#322F35","inverseOnSurface":"#F5EFF7","inversePrimary":"#CFBDFE","background":"#FDF7FF","onBackground":"#1D1B20","surfaceTint":"#65558F","success":"#006C45","onSuccess":"#FFFFFF","successContainer":"#8EF7BE","onSuccessContainer":"#005233","warning":"#825500","onWarning":"#FFFFFF","warningContainer":"#FFDDB4","onWarningContainer":"#633F00","info":"#3356C2","onInfo":"#FFFFFF","infoContainer":"#DCE1FF","onInfoContainer":"#103CA9","errorText":"#BA1A1A"},"palettes":{"primary":{"0":"#000000","10":"#201047","20":"#36275D","30":"#4D3D75","40":"#65558F","50":"#7E6EA9","60":"#9887C5","70":"#B3A2E1","80":"#CFBDFE","90":"#E9DDFF","95":"#F6EEFF","99":"#FFFBFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#1E192B","20":"#332D41","30":"#4A4458","40":"#625B71","50":"#7B748A","60":"#958DA4","70":"#B0A7C0","80":"#CBC2DB","90":"#E8DEF8","95":"#F6EEFF","99":"#FFFBFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#31101D","20":"#4A2532","30":"#633B48","40":"#7E5260","50":"#996A79","60":"#B58392","70":"#D29DAD","80":"#EFB8C8","90":"#FFD9E3","95":"#FFECF0","99":"#FFFBFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#1D1B20","20":"#322F35","30":"#48464C","40":"#605D64","50":"#79767D","60":"#938F96","70":"#AEA9B1","80":"#CAC5CC","90":"#E6E0E9","95":"#F5EFF7","99":"#FFFBFF","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#1D1A22","20":"#322F38","30":"#49454E","40":"#615D66","50":"#7A757F","60":"#948F99","70":"#AFA9B4","80":"#CAC4CF","90":"#E7E0EB","95":"#F5EEFA","99":"#FFFBFF","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}},"dark":{"roles":{"primary":"#CFBDFE","onPrimary":"#36275D","primaryContainer":"#4D3D75","onPrimaryContainer":"#E9DDFF","secondary":"#CBC2DB","onSecondary":"#332D41","secondaryContainer":"#4A4458","onSecondaryContainer":"#E8DEF8","tertiary":"#EFB8C8","onTertiary":"#4A2532","tertiaryContainer":"#633B48","onTertiaryContainer":"#FFD9E3","error":"#FFB4AB","onError":"#690005","errorContainer":"#93000A","onErrorContainer":"#FFDAD6","surface":"#141218","surfaceDim":"#141218","surfaceBright":"#3B383E","surfaceContainerLowest":"#0F0D13","surfaceContainerLow":"#1D1B20","surfaceContainer":"#211F24","surfaceContainerHigh":"#2B292F","surfaceContainerHighest":"#36343A","onSurface":"#E6E0E9","onSurfaceVariant":"#CAC4CF","outline":"#948F99","outlineVariant":"#49454E","inverseSurface":"#E6E0E9","inverseOnSurface":"#322F35","inversePrimary":"#65558F","background":"#141218","onBackground":"#E6E0E9","surfaceTint":"#CFBDFE","success":"#72DBA4","onSuccess":"#003822","successContainer":"#005233","onSuccessContainer":"#8EF7BE","warning":"#FFB952","onWarning":"#452B00","warningContainer":"#633F00","onWarningContainer":"#FFDDB4","info":"#B6C4FF","onInfo":"#00277F","infoContainer":"#103CA9","onInfoContainer":"#DCE1FF","errorText":"#FFB4AB"},"palettes":{"primary":{"0":"#000000","10":"#201047","20":"#36275D","30":"#4D3D75","40":"#65558F","50":"#7E6EA9","60":"#9887C5","70":"#B3A2E1","80":"#CFBDFE","90":"#E9DDFF","95":"#F6EEFF","99":"#FFFBFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#1E192B","20":"#332D41","30":"#4A4458","40":"#625B71","50":"#7B748A","60":"#958DA4","70":"#B0A7C0","80":"#CBC2DB","90":"#E8DEF8","95":"#F6EEFF","99":"#FFFBFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#31101D","20":"#4A2532","30":"#633B48","40":"#7E5260","50":"#996A79","60":"#B58392","70":"#D29DAD","80":"#EFB8C8","90":"#FFD9E3","95":"#FFECF0","99":"#FFFBFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#1D1B20","20":"#322F35","30":"#48464C","40":"#605D64","50":"#79767D","60":"#938F96","70":"#AEA9B1","80":"#CAC5CC","90":"#E6E0E9","95":"#F5EFF7","99":"#FFFBFF","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#1D1A22","20":"#322F38","30":"#49454E","40":"#615D66","50":"#7A757F","60":"#948F99","70":"#AFA9B4","80":"#CAC4CF","90":"#E7E0EB","95":"#F5EEFA","99":"#FFFBFF","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}}},"google-blue":{"label":"谷歌晴空蓝","scene":"办公文档 / 商务汇报 / 科技数据 / 学术正式（办公场景默认推断）","seed":"#1A73E8","variant":"tonal","light":{"roles":{"primary":"#005BC0","onPrimary":"#FFFFFF","primaryContainer":"#D8E2FF","onPrimaryContainer":"#004493","secondary":"#565E71","onSecondary":"#FFFFFF","secondaryContainer":"#DBE2F9","onSecondaryContainer":"#3F4759","tertiary":"#715574","onTertiary":"#FFFFFF","tertiaryContainer":"#FBD7FC","onTertiaryContainer":"#583E5B","error":"#BA1A1A","onError":"#FFFFFF","errorContainer":"#FFDAD6","onErrorContainer":"#93000A","surface":"#F9F9FF","surfaceDim":"#D9D9E0","surfaceBright":"#F9F9FF","surfaceContainerLowest":"#FFFFFF","surfaceContainerLow":"#F3F3FA","surfaceContainer":"#EDEDF4","surfaceContainerHigh":"#E8E7EE","surfaceContainerHighest":"#E2E2E9","onSurface":"#1A1B20","onSurfaceVariant":"#44474F","outline":"#74777F","outlineVariant":"#C4C6D0","inverseSurface":"#2F3036","inverseOnSurface":"#F0F0F7","inversePrimary":"#ADC7FF","background":"#F9F9FF","onBackground":"#1A1B20","surfaceTint":"#005BC0","success":"#006C45","onSuccess":"#FFFFFF","successContainer":"#8EF7BE","onSuccessContainer":"#005233","warning":"#825500","onWarning":"#FFFFFF","warningContainer":"#FFDDB4","onWarningContainer":"#633F00","info":"#005BC0","onInfo":"#FFFFFF","infoContainer":"#D8E2FF","onInfoContainer":"#004493","errorText":"#BA1A1A"},"palettes":{"primary":{"0":"#000000","10":"#001A41","20":"#002E68","30":"#004493","40":"#005BC0","50":"#3174DC","60":"#518FF8","70":"#7FABFF","80":"#ADC7FF","90":"#D8E2FF","95":"#EDF0FF","99":"#FEFBFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#131B2C","20":"#283041","30":"#3F4759","40":"#565E71","50":"#6F778B","60":"#8991A5","70":"#A3ABC0","80":"#BFC6DC","90":"#DBE2F9","95":"#EDF0FF","99":"#FEFBFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#29132D","20":"#402843","30":"#583E5B","40":"#715574","50":"#8B6D8D","60":"#A687A8","70":"#C1A1C3","80":"#DEBCDF","90":"#FBD7FC","95":"#FFEBFD","99":"#FFFBFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#1A1B20","20":"#2F3036","30":"#45474C","40":"#5D5E64","50":"#76777D","60":"#8F9097","70":"#AAABB1","80":"#C6C6CD","90":"#E2E2E9","95":"#F0F0F7","99":"#FEFBFF","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#191C22","20":"#2D3038","30":"#44474F","40":"#5C5E66","50":"#74777F","60":"#8E9099","70":"#A9ABB4","80":"#C4C6D0","90":"#E1E2EC","95":"#EFF0FA","99":"#FEFBFF","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}},"dark":{"roles":{"primary":"#ADC7FF","onPrimary":"#002E68","primaryContainer":"#004493","onPrimaryContainer":"#D8E2FF","secondary":"#BFC6DC","onSecondary":"#283041","secondaryContainer":"#3F4759","onSecondaryContainer":"#DBE2F9","tertiary":"#DEBCDF","onTertiary":"#402843","tertiaryContainer":"#583E5B","onTertiaryContainer":"#FBD7FC","error":"#FFB4AB","onError":"#690005","errorContainer":"#93000A","onErrorContainer":"#FFDAD6","surface":"#111318","surfaceDim":"#111318","surfaceBright":"#37393E","surfaceContainerLowest":"#0C0E13","surfaceContainerLow":"#1A1B20","surfaceContainer":"#1E1F25","surfaceContainerHigh":"#282A2F","surfaceContainerHighest":"#33353A","onSurface":"#E2E2E9","onSurfaceVariant":"#C4C6D0","outline":"#8E9099","outlineVariant":"#44474F","inverseSurface":"#E2E2E9","inverseOnSurface":"#2F3036","inversePrimary":"#435E91","background":"#111318","onBackground":"#E2E2E9","surfaceTint":"#ADC7FF","success":"#72DBA4","onSuccess":"#003822","successContainer":"#005233","onSuccessContainer":"#8EF7BE","warning":"#FFB952","onWarning":"#452B00","warningContainer":"#633F00","onWarningContainer":"#FFDDB4","info":"#ADC7FF","onInfo":"#002E68","infoContainer":"#004493","onInfoContainer":"#D8E2FF","errorText":"#FFB4AB"},"palettes":{"primary":{"0":"#000000","10":"#001A41","20":"#002E68","30":"#004493","40":"#005BC0","50":"#3174DC","60":"#518FF8","70":"#7FABFF","80":"#ADC7FF","90":"#D8E2FF","95":"#EDF0FF","99":"#FEFBFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#131B2C","20":"#283041","30":"#3F4759","40":"#565E71","50":"#6F778B","60":"#8991A5","70":"#A3ABC0","80":"#BFC6DC","90":"#DBE2F9","95":"#EDF0FF","99":"#FEFBFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#29132D","20":"#402843","30":"#583E5B","40":"#715574","50":"#8B6D8D","60":"#A687A8","70":"#C1A1C3","80":"#DEBCDF","90":"#FBD7FC","95":"#FFEBFD","99":"#FFFBFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#1A1B20","20":"#2F3036","30":"#45474C","40":"#5D5E64","50":"#76777D","60":"#8F9097","70":"#AAABB1","80":"#C6C6CD","90":"#E2E2E9","95":"#F0F0F7","99":"#FEFBFF","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#191C22","20":"#2D3038","30":"#44474F","40":"#5C5E66","50":"#74777F","60":"#8E9099","70":"#A9ABB4","80":"#C4C6D0","90":"#E1E2EC","95":"#EFF0FA","99":"#FEFBFF","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}}},"tundra-green":{"label":"苔原绿","scene":"教育 / 医疗健康 / 环保自然 / 人文社科","seed":"#3B6B4F","variant":"tonal","light":{"roles":{"primary":"#296A48","onPrimary":"#FFFFFF","primaryContainer":"#ADF2C6","onPrimaryContainer":"#075232","secondary":"#4E6355","onSecondary":"#FFFFFF","secondaryContainer":"#D1E8D6","onSecondaryContainer":"#374B3E","tertiary":"#3B6471","onTertiary":"#FFFFFF","tertiaryContainer":"#BFE9F8","onTertiaryContainer":"#224C58","error":"#BA1A1A","onError":"#FFFFFF","errorContainer":"#FFDAD6","onErrorContainer":"#93000A","surface":"#F6FBF4","surfaceDim":"#D6DBD5","surfaceBright":"#F6FBF4","surfaceContainerLowest":"#FFFFFF","surfaceContainerLow":"#F0F5EE","surfaceContainer":"#EAEFE8","surfaceContainerHigh":"#E4EAE3","surfaceContainerHighest":"#DFE4DD","onSurface":"#171D19","onSurfaceVariant":"#404942","outline":"#717972","outlineVariant":"#C0C9C0","inverseSurface":"#2C322D","inverseOnSurface":"#EDF2EB","inversePrimary":"#92D5AB","background":"#F6FBF4","onBackground":"#171D19","surfaceTint":"#296A48","success":"#006D42","onSuccess":"#FFFFFF","successContainer":"#91F7BB","onSuccessContainer":"#005231","warning":"#7B5900","onWarning":"#FFFFFF","warningContainer":"#FFDEA4","onWarningContainer":"#5D4200","info":"#00629E","onInfo":"#FFFFFF","infoContainer":"#CFE5FF","onInfoContainer":"#004A78","errorText":"#BA1A1A"},"palettes":{"primary":{"0":"#000000","10":"#002111","20":"#003920","30":"#075232","40":"#296A48","50":"#43845F","60":"#5D9E78","70":"#77B991","80":"#92D5AB","90":"#ADF2C6","95":"#C0FFD6","99":"#F5FFF5","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#0C1F14","20":"#213528","30":"#374B3E","40":"#4E6355","50":"#667C6D","60":"#809686","70":"#9AB1A0","80":"#B5CCBA","90":"#D1E8D6","95":"#DFF7E4","99":"#F5FFF5","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#001F27","20":"#043541","30":"#224C58","40":"#3B6471","50":"#547D8A","60":"#6E97A5","70":"#88B2C0","80":"#A3CDDC","90":"#BFE9F8","95":"#DBF5FF","99":"#F9FDFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#171D19","20":"#2C322D","30":"#434843","40":"#5A605B","50":"#737873","60":"#8D928C","70":"#A7ADA6","80":"#C3C8C1","90":"#DFE4DD","95":"#EDF2EB","99":"#F9FEF7","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#161D18","20":"#2A322C","30":"#404942","40":"#586059","50":"#717972","60":"#8A938B","70":"#A5ADA5","80":"#C0C9C0","90":"#DCE5DC","95":"#EAF3EA","99":"#F6FFF5","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}},"dark":{"roles":{"primary":"#92D5AB","onPrimary":"#003920","primaryContainer":"#075232","onPrimaryContainer":"#ADF2C6","secondary":"#B5CCBA","onSecondary":"#213528","secondaryContainer":"#374B3E","onSecondaryContainer":"#D1E8D6","tertiary":"#A3CDDC","onTertiary":"#043541","tertiaryContainer":"#224C58","onTertiaryContainer":"#BFE9F8","error":"#FFB4AB","onError":"#690005","errorContainer":"#93000A","onErrorContainer":"#FFDAD6","surface":"#0F1511","surfaceDim":"#0F1511","surfaceBright":"#353B36","surfaceContainerLowest":"#0A0F0C","surfaceContainerLow":"#171D19","surfaceContainer":"#1B211D","surfaceContainerHigh":"#262B27","surfaceContainerHighest":"#313632","onSurface":"#DFE4DD","onSurfaceVariant":"#C0C9C0","outline":"#8A938B","outlineVariant":"#404942","inverseSurface":"#DFE4DD","inverseOnSurface":"#2C322D","inversePrimary":"#296A48","background":"#0F1511","onBackground":"#DFE4DD","surfaceTint":"#92D5AB","success":"#75DAA1","onSuccess":"#003920","successContainer":"#005231","onSuccessContainer":"#91F7BB","warning":"#F7BD3D","onWarning":"#412D00","warningContainer":"#5D4200","onWarningContainer":"#FFDEA4","info":"#9ACBFF","onInfo":"#003355","infoContainer":"#004A78","onInfoContainer":"#CFE5FF","errorText":"#FFB4AB"},"palettes":{"primary":{"0":"#000000","10":"#002111","20":"#003920","30":"#075232","40":"#296A48","50":"#43845F","60":"#5D9E78","70":"#77B991","80":"#92D5AB","90":"#ADF2C6","95":"#C0FFD6","99":"#F5FFF5","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#0C1F14","20":"#213528","30":"#374B3E","40":"#4E6355","50":"#667C6D","60":"#809686","70":"#9AB1A0","80":"#B5CCBA","90":"#D1E8D6","95":"#DFF7E4","99":"#F5FFF5","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#001F27","20":"#043541","30":"#224C58","40":"#3B6471","50":"#547D8A","60":"#6E97A5","70":"#88B2C0","80":"#A3CDDC","90":"#BFE9F8","95":"#DBF5FF","99":"#F9FDFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#171D19","20":"#2C322D","30":"#434843","40":"#5A605B","50":"#737873","60":"#8D928C","70":"#A7ADA6","80":"#C3C8C1","90":"#DFE4DD","95":"#EDF2EB","99":"#F9FEF7","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#161D18","20":"#2A322C","30":"#404942","40":"#586059","50":"#717972","60":"#8A938B","70":"#A5ADA5","80":"#C0C9C0","90":"#DCE5DC","95":"#EAF3EA","99":"#F6FFF5","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}}},"terracotta":{"label":"落日暖陶","scene":"消费品牌 / 餐饮美食 / 活动营销 / 生活方式","seed":"#B44B34","variant":"tonal","light":{"roles":{"primary":"#904B3C","onPrimary":"#FFFFFF","primaryContainer":"#FFDAD3","onPrimaryContainer":"#733426","secondary":"#77574F","onSecondary":"#FFFFFF","secondaryContainer":"#FFDAD3","onSecondaryContainer":"#5D3F39","tertiary":"#6E5D2E","onTertiary":"#FFFFFF","tertiaryContainer":"#F8E0A6","onTertiaryContainer":"#544519","error":"#BA1A1A","onError":"#FFFFFF","errorContainer":"#FFDAD6","onErrorContainer":"#93000A","surface":"#FFF8F6","surfaceDim":"#E8D6D2","surfaceBright":"#FFF8F6","surfaceContainerLowest":"#FFFFFF","surfaceContainerLow":"#FFF0ED","surfaceContainer":"#FCEAE6","surfaceContainerHigh":"#F7E4E0","surfaceContainerHighest":"#F1DFDB","onSurface":"#231917","onSurfaceVariant":"#534340","outline":"#85736F","outlineVariant":"#D8C2BD","inverseSurface":"#392E2C","inverseOnSurface":"#FFEDE9","inversePrimary":"#FFB4A4","background":"#FFF8F6","onBackground":"#231917","surfaceTint":"#904B3C","success":"#326B22","onSuccess":"#FFFFFF","successContainer":"#B3F49A","onSuccessContainer":"#19520B","warning":"#825500","onWarning":"#FFFFFF","warningContainer":"#FFDDB4","onWarningContainer":"#633F00","info":"#3356C2","onInfo":"#FFFFFF","infoContainer":"#DCE1FF","onInfoContainer":"#103CA9","errorText":"#BA1A1A"},"palettes":{"primary":{"0":"#000000","10":"#3A0A03","20":"#561F13","30":"#733426","40":"#904B3C","50":"#AD6352","60":"#CC7C6A","70":"#EA9582","80":"#FFB4A4","90":"#FFDAD3","95":"#FFEDE9","99":"#FFFBFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#2C1510","20":"#442A24","30":"#5D3F39","40":"#77574F","50":"#926F67","60":"#AE8880","70":"#CAA299","80":"#E7BDB4","90":"#FFDAD3","95":"#FFEDE9","99":"#FFFBFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#241A00","20":"#3C2F04","30":"#544519","40":"#6E5D2E","50":"#887544","60":"#A38F5B","70":"#BEA973","80":"#DBC58C","90":"#F8E0A6","95":"#FFEFCE","99":"#FFFBFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#231917","20":"#392E2C","30":"#504442","40":"#685B59","50":"#827471","60":"#9D8D8A","70":"#B8A8A4","80":"#D4C3BF","90":"#F1DFDB","95":"#FFEDE9","99":"#FFFBFF","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#251916","20":"#3B2D2A","30":"#534340","40":"#6C5B57","50":"#85736F","60":"#A08C88","70":"#BCA7A2","80":"#D8C2BD","90":"#F5DDD8","95":"#FFEDE9","99":"#FFFBFF","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}},"dark":{"roles":{"primary":"#FFB4A4","onPrimary":"#561F13","primaryContainer":"#733426","onPrimaryContainer":"#FFDAD3","secondary":"#E7BDB4","onSecondary":"#442A24","secondaryContainer":"#5D3F39","onSecondaryContainer":"#FFDAD3","tertiary":"#DBC58C","onTertiary":"#3C2F04","tertiaryContainer":"#544519","onTertiaryContainer":"#F8E0A6","error":"#FFB4AB","onError":"#690005","errorContainer":"#93000A","onErrorContainer":"#FFDAD6","surface":"#1A110F","surfaceDim":"#1A110F","surfaceBright":"#423734","surfaceContainerLowest":"#140C0A","surfaceContainerLow":"#231917","surfaceContainer":"#271D1B","surfaceContainerHigh":"#322825","surfaceContainerHighest":"#3D3230","onSurface":"#F1DFDB","onSurfaceVariant":"#D8C2BD","outline":"#A08C88","outlineVariant":"#534340","inverseSurface":"#F1DFDB","inverseOnSurface":"#392E2C","inversePrimary":"#904B3C","background":"#1A110F","onBackground":"#F1DFDB","surfaceTint":"#FFB4A4","success":"#98D781","onSuccess":"#073900","successContainer":"#19520B","onSuccessContainer":"#B3F49A","warning":"#FFB952","onWarning":"#452B00","warningContainer":"#633F00","onWarningContainer":"#FFDDB4","info":"#B6C4FF","onInfo":"#00277F","infoContainer":"#103CA9","onInfoContainer":"#DCE1FF","errorText":"#FFB4AB"},"palettes":{"primary":{"0":"#000000","10":"#3A0A03","20":"#561F13","30":"#733426","40":"#904B3C","50":"#AD6352","60":"#CC7C6A","70":"#EA9582","80":"#FFB4A4","90":"#FFDAD3","95":"#FFEDE9","99":"#FFFBFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#2C1510","20":"#442A24","30":"#5D3F39","40":"#77574F","50":"#926F67","60":"#AE8880","70":"#CAA299","80":"#E7BDB4","90":"#FFDAD3","95":"#FFEDE9","99":"#FFFBFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#241A00","20":"#3C2F04","30":"#544519","40":"#6E5D2E","50":"#887544","60":"#A38F5B","70":"#BEA973","80":"#DBC58C","90":"#F8E0A6","95":"#FFEFCE","99":"#FFFBFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#231917","20":"#392E2C","30":"#504442","40":"#685B59","50":"#827471","60":"#9D8D8A","70":"#B8A8A4","80":"#D4C3BF","90":"#F1DFDB","95":"#FFEDE9","99":"#FFFBFF","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#251916","20":"#3B2D2A","30":"#534340","40":"#6C5B57","50":"#85736F","60":"#A08C88","70":"#BCA7A2","80":"#D8C2BD","90":"#F5DDD8","95":"#FFEDE9","99":"#FFFBFF","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}}},"rose-vibrant":{"label":"蔷薇绯粉","scene":"时尚美妆 / 社交媒体 / 文创活动 / 年轻受众","seed":"#B34A6E","variant":"tonal","light":{"roles":{"primary":"#9B3E5E","onPrimary":"#FFFFFF","primaryContainer":"#FFD9E1","onPrimaryContainer":"#7D2747","secondary":"#74565E","onSecondary":"#FFFFFF","secondaryContainer":"#FFD9E1","onSecondaryContainer":"#5B3F46","tertiary":"#7C5734","onTertiary":"#FFFFFF","tertiaryContainer":"#FFDCC0","onTertiaryContainer":"#613F1F","error":"#BA1A1A","onError":"#FFFFFF","errorContainer":"#FFDAD6","onErrorContainer":"#93000A","surface":"#FFF8F8","surfaceDim":"#E6D6D9","surfaceBright":"#FFF8F8","surfaceContainerLowest":"#FFFFFF","surfaceContainerLow":"#FFF0F2","surfaceContainer":"#FBEAEC","surfaceContainerHigh":"#F5E4E7","surfaceContainerHighest":"#EFDFE1","onSurface":"#22191B","onSurfaceVariant":"#514346","outline":"#837376","outlineVariant":"#D6C2C5","inverseSurface":"#382E30","inverseOnSurface":"#FEEDEF","inversePrimary":"#FFB1C6","background":"#FFF8F8","onBackground":"#22191B","surfaceTint":"#9B3E5E","success":"#326B22","onSuccess":"#FFFFFF","successContainer":"#B3F49A","onSuccessContainer":"#19520B","warning":"#825500","onWarning":"#FFFFFF","warningContainer":"#FFDDB4","onWarningContainer":"#633F00","info":"#3356C2","onInfo":"#FFFFFF","infoContainer":"#DCE1FF","onInfoContainer":"#103CA9","errorText":"#BA1A1A"},"palettes":{"primary":{"0":"#000000","10":"#3F001B","20":"#600E30","30":"#7D2747","40":"#9B3E5E","50":"#B95677","60":"#D86F90","70":"#F889AB","80":"#FFB1C6","90":"#FFD9E1","95":"#FFECEF","99":"#FFFBFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#2B151B","20":"#422930","30":"#5B3F46","40":"#74565E","50":"#8F6F76","60":"#AA8890","70":"#C6A2AA","80":"#E3BDC5","90":"#FFD9E1","95":"#FFECEF","99":"#FFFBFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#2D1600","20":"#472A0B","30":"#613F1F","40":"#7C5734","50":"#976F4A","60":"#B38861","70":"#D0A27A","80":"#EEBD93","90":"#FFDCC0","95":"#FFEEE1","99":"#FFFBFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#22191B","20":"#382E30","30":"#4F4446","40":"#675B5E","50":"#817476","60":"#9B8D90","70":"#B6A8AA","80":"#D2C3C5","90":"#EFDFE1","95":"#FEEDEF","99":"#FFFBFF","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#24191B","20":"#3A2D30","30":"#514346","40":"#6A5A5E","50":"#837376","60":"#9E8C90","70":"#B9A7AA","80":"#D6C2C5","90":"#F2DDE1","95":"#FFECEF","99":"#FFFBFF","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}},"dark":{"roles":{"primary":"#FFB1C6","onPrimary":"#600E30","primaryContainer":"#7D2747","onPrimaryContainer":"#FFD9E1","secondary":"#E3BDC5","onSecondary":"#422930","secondaryContainer":"#5B3F46","onSecondaryContainer":"#FFD9E1","tertiary":"#EEBD93","onTertiary":"#472A0B","tertiaryContainer":"#613F1F","onTertiaryContainer":"#FFDCC0","error":"#FFB4AB","onError":"#690005","errorContainer":"#93000A","onErrorContainer":"#FFDAD6","surface":"#191113","surfaceDim":"#191113","surfaceBright":"#413739","surfaceContainerLowest":"#140C0E","surfaceContainerLow":"#22191B","surfaceContainer":"#261D1F","surfaceContainerHigh":"#31282A","surfaceContainerHighest":"#3C3234","onSurface":"#EFDFE1","onSurfaceVariant":"#D6C2C5","outline":"#9E8C90","outlineVariant":"#514346","inverseSurface":"#EFDFE1","inverseOnSurface":"#382E30","inversePrimary":"#8C4A5E","background":"#191113","onBackground":"#EFDFE1","surfaceTint":"#FFB1C6","success":"#98D781","onSuccess":"#073900","successContainer":"#19520B","onSuccessContainer":"#B3F49A","warning":"#FFB952","onWarning":"#452B00","warningContainer":"#633F00","onWarningContainer":"#FFDDB4","info":"#B6C4FF","onInfo":"#00277F","infoContainer":"#103CA9","onInfoContainer":"#DCE1FF","errorText":"#FFB4AB"},"palettes":{"primary":{"0":"#000000","10":"#3F001B","20":"#600E30","30":"#7D2747","40":"#9B3E5E","50":"#B95677","60":"#D86F90","70":"#F889AB","80":"#FFB1C6","90":"#FFD9E1","95":"#FFECEF","99":"#FFFBFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#2B151B","20":"#422930","30":"#5B3F46","40":"#74565E","50":"#8F6F76","60":"#AA8890","70":"#C6A2AA","80":"#E3BDC5","90":"#FFD9E1","95":"#FFECEF","99":"#FFFBFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#2D1600","20":"#472A0B","30":"#613F1F","40":"#7C5734","50":"#976F4A","60":"#B38861","70":"#D0A27A","80":"#EEBD93","90":"#FFDCC0","95":"#FFEEE1","99":"#FFFBFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#22191B","20":"#382E30","30":"#4F4446","40":"#675B5E","50":"#817476","60":"#9B8D90","70":"#B6A8AA","80":"#D2C3C5","90":"#EFDFE1","95":"#FEEDEF","99":"#FFFBFF","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#24191B","20":"#3A2D30","30":"#514346","40":"#6A5A5E","50":"#837376","60":"#9E8C90","70":"#B9A7AA","80":"#D6C2C5","90":"#F2DDE1","95":"#FFECEF","99":"#FFFBFF","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}}},"ink-neutral":{"label":"墨石灰蓝","scene":"金融法律 / 政务严肃 / 高端极简 / 工业专业","seed":"#3C4043","variant":"neutral","light":{"roles":{"primary":"#536069","onPrimary":"#FFFFFF","primaryContainer":"#D7E4EE","onPrimaryContainer":"#3C4850","secondary":"#585F64","onSecondary":"#FFFFFF","secondaryContainer":"#DCE3E9","onSecondaryContainer":"#41484D","tertiary":"#4E616D","onTertiary":"#FFFFFF","tertiaryContainer":"#D1E5F3","onTertiaryContainer":"#364955","error":"#BA1A1A","onError":"#FFFFFF","errorContainer":"#FFDAD6","onErrorContainer":"#93000A","surface":"#FBF9F9","surfaceDim":"#DBD9DA","surfaceBright":"#FBF9F9","surfaceContainerLowest":"#FFFFFF","surfaceContainerLow":"#F5F3F4","surfaceContainer":"#EFEDEE","surfaceContainerHigh":"#E9E8E8","surfaceContainerHighest":"#E4E2E3","onSurface":"#1B1C1C","onSurfaceVariant":"#464747","outline":"#777778","outlineVariant":"#C7C6C7","inverseSurface":"#303031","inverseOnSurface":"#F2F0F1","inversePrimary":"#BBC8D2","background":"#FBF9F9","onBackground":"#1B1C1C","surfaceTint":"#536069","success":"#006C45","onSuccess":"#FFFFFF","successContainer":"#8EF7BE","onSuccessContainer":"#005233","warning":"#7B5900","onWarning":"#FFFFFF","warningContainer":"#FFDEA4","onWarningContainer":"#5D4200","info":"#00629E","onInfo":"#FFFFFF","infoContainer":"#CFE5FF","onInfoContainer":"#004A78","errorText":"#BA1A1A"},"palettes":{"primary":{"0":"#000000","10":"#111D24","20":"#26323A","30":"#3C4850","40":"#536069","50":"#6C7982","60":"#85939C","70":"#A0ADB6","80":"#BBC8D2","90":"#D7E4EE","95":"#E5F3FD","99":"#FBFCFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#151C21","20":"#2A3136","30":"#41484D","40":"#585F64","50":"#71787D","60":"#8A9297","70":"#A5ACB2","80":"#C0C7CD","90":"#DCE3E9","95":"#EBF2F8","99":"#FBFCFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#091E28","20":"#20333D","30":"#364955","40":"#4E616D","50":"#667A86","60":"#8093A0","70":"#9AAEBB","80":"#B5C9D7","90":"#D1E5F3","95":"#E2F3FF","99":"#FBFCFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#1B1C1C","20":"#303031","30":"#464747","40":"#5E5E5F","50":"#777778","60":"#919091","70":"#ACABAC","80":"#C7C6C7","90":"#E4E2E3","95":"#F2F0F1","99":"#FEFCFC","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#1B1C1C","20":"#303031","30":"#464747","40":"#5E5E5F","50":"#777778","60":"#919091","70":"#ACABAC","80":"#C7C6C7","90":"#E4E2E3","95":"#F2F0F1","99":"#FEFCFC","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}},"dark":{"roles":{"primary":"#BBC8D2","onPrimary":"#26323A","primaryContainer":"#3C4850","onPrimaryContainer":"#D7E4EE","secondary":"#C0C7CD","onSecondary":"#2A3136","secondaryContainer":"#41484D","onSecondaryContainer":"#DCE3E9","tertiary":"#B5C9D7","onTertiary":"#20333D","tertiaryContainer":"#364955","onTertiaryContainer":"#D1E5F3","error":"#FFB4AB","onError":"#690005","errorContainer":"#93000A","onErrorContainer":"#FFDAD6","surface":"#131314","surfaceDim":"#131314","surfaceBright":"#39393A","surfaceContainerLowest":"#0D0E0F","surfaceContainerLow":"#1B1C1C","surfaceContainer":"#1F2020","surfaceContainerHigh":"#292A2B","surfaceContainerHighest":"#343536","onSurface":"#E4E2E3","onSurfaceVariant":"#C7C6C7","outline":"#919091","outlineVariant":"#464747","inverseSurface":"#E4E2E3","inverseOnSurface":"#303031","inversePrimary":"#536069","background":"#131314","onBackground":"#E4E2E3","surfaceTint":"#BBC8D2","success":"#72DBA4","onSuccess":"#003822","successContainer":"#005233","onSuccessContainer":"#8EF7BE","warning":"#F7BD3D","onWarning":"#412D00","warningContainer":"#5D4200","onWarningContainer":"#FFDEA4","info":"#9ACBFF","onInfo":"#003355","infoContainer":"#004A78","onInfoContainer":"#CFE5FF","errorText":"#FFB4AB"},"palettes":{"primary":{"0":"#000000","10":"#111D24","20":"#26323A","30":"#3C4850","40":"#536069","50":"#6C7982","60":"#85939C","70":"#A0ADB6","80":"#BBC8D2","90":"#D7E4EE","95":"#E5F3FD","99":"#FBFCFF","100":"#FFFFFF"},"secondary":{"0":"#000000","10":"#151C21","20":"#2A3136","30":"#41484D","40":"#585F64","50":"#71787D","60":"#8A9297","70":"#A5ACB2","80":"#C0C7CD","90":"#DCE3E9","95":"#EBF2F8","99":"#FBFCFF","100":"#FFFFFF"},"tertiary":{"0":"#000000","10":"#091E28","20":"#20333D","30":"#364955","40":"#4E616D","50":"#667A86","60":"#8093A0","70":"#9AAEBB","80":"#B5C9D7","90":"#D1E5F3","95":"#E2F3FF","99":"#FBFCFF","100":"#FFFFFF"},"neutral":{"0":"#000000","10":"#1B1C1C","20":"#303031","30":"#464747","40":"#5E5E5F","50":"#777778","60":"#919091","70":"#ACABAC","80":"#C7C6C7","90":"#E4E2E3","95":"#F2F0F1","99":"#FEFCFC","100":"#FFFFFF"},"neutralVariant":{"0":"#000000","10":"#1B1C1C","20":"#303031","30":"#464747","40":"#5E5E5F","50":"#777778","60":"#919091","70":"#ACABAC","80":"#C7C6C7","90":"#E4E2E3","95":"#F2F0F1","99":"#FEFCFC","100":"#FFFFFF"},"error":{"0":"#000000","10":"#410002","20":"#690005","30":"#93000A","40":"#BA1A1A","50":"#DE3730","60":"#FF5449","70":"#FF897D","80":"#FFB4AB","90":"#FFDAD6","95":"#FFEDEA","99":"#FFFBFF","100":"#FFFFFF"}}}}};
+const DEFAULT_ID = 'm3-purple';
+let currentId = DEFAULT_ID;
+let dark = false;
+const KEY_TONES = new Set([30, 40, 80, 90]);
+
+function hexToRgb(h) {
+  const n = parseInt(h.replace('#',''), 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+function lin(v) { v/=255; return v<=0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }
+function lum(h) { const c = hexToRgb(h); return 0.2126*lin(c[0]) + 0.7152*lin(c[1]) + 0.0722*lin(c[2]); }
+function cr(a,b) { const l1=lum(a), l2=lum(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+
+function applyVars() {
+  const m = DATA[currentId][dark ? 'dark' : 'light'];
+  for (const [k,v] of Object.entries(m.roles)) {
+    const kebab = k.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+    document.documentElement.style.setProperty('--md-' + kebab, v);
+  }
+  const meta = DATA[currentId];
+  document.getElementById('themeDesc').textContent = meta.label + ' · 种子色 ' + meta.seed + ' · 调色板变体 ' + meta.variant + ' · ' + (dark ? '深色模式（Tone 镜像）' : '浅色模式') + ' · ' + meta.scene;
+  document.getElementById('darkToggle').textContent = dark ? '切换浅色模式' : '切换深色模式';
+
+  document.querySelectorAll('.preset-card').forEach(el => {
+    const active = el.dataset.id === currentId;
+    el.classList.toggle('active', active);
+  });
+
+  const r = m.roles;
+  const steps = [['Lowest', r.surfaceContainerLowest], ['Low', r.surfaceContainerLow], ['默认 Container', r.surfaceContainer], ['High', r.surfaceContainerHigh], ['Highest', r.surfaceContainerHighest]];
+  document.getElementById('surfaceSteps').innerHTML = steps.map(([n,h]) =>
+    '<div class="surface-step" style="background:' + h + ';color:' + r.onSurface + '">' + n + '<code>' + h + '</code></div>'
+  ).join('');
+
+  const setBadge = (id, bg, fg) => { const el = document.getElementById(id); el.style.background = r[bg]; el.style.color = r[fg]; };
+  setBadge('badgeSuccess', 'successContainer', 'onSuccessContainer');
+  setBadge('badgeWarning', 'warningContainer', 'onWarningContainer');
+  setBadge('badgeError', 'errorContainer', 'onErrorContainer');
+
+  const names = [['primary','Primary 主色'], ['secondary','Secondary 辅色'], ['tertiary','Tertiary 第三色'], ['neutral','Neutral 中性灰'], ['neutralVariant','Neutral Variant 变体灰']];
+  const tones = [0,10,20,30,40,50,60,70,80,90,95,99,100];
+  document.getElementById('palettesBox').innerHTML = names.map(([key,label]) =>
+    '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><strong style="font-weight:500">' + label + '</strong><span class="mono" style="color:var(--md-on-surface-variant)">点击复制</span></div>' +
+    '<div class="pal-row">' + tones.map(t => {
+      const h = m.palettes[key][t];
+      return '<button class="pal-cell" data-hex="' + h + '" title="' + label + ' Tone ' + t + ': ' + h + '"><span class="pal-chip" style="background:' + h + '"></span><span class="pal-label" style="' + (KEY_TONES.has(t)?'font-weight:700;color:var(--md-on-surface)':'') + '">' + t + '</span></button>';
+    }).join('') + '</div></div>'
+  ).join('');
+
+  const pairs = [
+    ['onPrimary','primary','主按钮白字'],['onPrimaryContainer','primaryContainer','主色容器文字'],
+    ['onSecondaryContainer','secondaryContainer','辅色容器文字'],['onTertiaryContainer','tertiaryContainer','第三色容器文字'],
+    ['onSurface','surface','正文/页面底'],['onSurfaceVariant','surface','次要文字/页面底'],
+    ['onSurfaceVariant','surfaceContainerHighest','次要文字/最高层表面'],
+    ['onSuccessContainer','successContainer','成功文字'],['onWarningContainer','warningContainer','警告文字'],
+    ['onErrorContainer','errorContainer','错误文字'],['inverseOnSurface','inverseSurface','反色 Snackbar']
+  ];
+  document.getElementById('rolesTable').innerHTML = '<thead><tr><th>配对</th><th>前景</th><th>背景</th><th>对比度</th><th>结论</th></tr></thead><tbody>' +
+    pairs.map(([fg,bg,label]) => {
+      const ratio = cr(r[fg], r[bg]);
+      return '<tr><td>' + label + '</td><td class="mono">' + r[fg] + '</td><td class="mono">' + r[bg] + '</td><td class="mono">' + ratio.toFixed(2) + ':1</td><td style="color:' + (ratio>=4.5?r.success:r.error) + ';font-weight:500">' + (ratio>=7?'AAA':(ratio>=4.5?'AA 达标':'未达标')) + '</td></tr>';
+    }).join('') + '</tbody>';
+}
+
+// 渲染预设选择卡（用内联 hex 预览每张卡自身配色，不被当前主题染色）
+const presetListEl = document.getElementById('presetList');
+presetListEl.className = 'preset-grid';
+presetListEl.innerHTML = Object.entries(DATA).map(([id, p]) => {
+  const r = p.light.roles;
+  return '<button type="button" class="preset-card" data-id="' + id + '">' +
+    '<div class="pc-swatches"><span style="background:' + r.primary + '"></span><span style="background:' + r.primaryContainer + '"></span><span style="background:' + r.secondaryContainer + '"></span><span style="background:' + r.tertiary + '"></span><span style="background:' + r.tertiaryContainer + '"></span></div>' +
+    '<div class="pc-name">' + p.label + '</div><div class="pc-scene">' + p.scene + '</div></button>';
+}).join('');
+presetListEl.addEventListener('click', e => {
+  const card = e.target.closest('.preset-card');
+  if (!card) return;
+  currentId = card.dataset.id;
+  applyVars();
+});
+
+document.getElementById('darkToggle').addEventListener('click', () => { dark = !dark; applyVars(); });
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function copyText(txt, label) {
+  const done = ok => showToast(ok ? ('已复制 ' + label + '：' + (txt.length > 42 ? txt.slice(0,42) + '…' : txt)) : '复制受限，请手动复制：' + txt);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => done(true)).catch(() => fallback());
+  } else fallback();
+  function fallback() {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      done(document.execCommand('copy'));
+      document.body.removeChild(ta);
+    } catch (e) { done(false); }
+  }
+}
+document.getElementById('palettesBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-hex]');
+  if (b) copyText(b.dataset.hex, '色票');
+});
+document.getElementById('exportCss').addEventListener('click', () => {
+  const r = DATA[currentId][dark ? 'dark' : 'light'].roles;
+  const lines = Object.entries(r).map(([k,v]) => '  --md-' + k.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase() + ': ' + v + ';');
+  const txt = (dark ? '.md-dark {' : ':root {') + '\n' + lines.join('\n') + '\n}';
+  copyText(txt, currentId + (dark ? ' Dark CSS' : ' Light CSS'));
+});
+applyVars();
+</script>
+</body>
+</html>
